@@ -23,10 +23,14 @@ The repository ships prebuilt output (`lib/`) and has no `prepare` script, so no
 
 ```sh
 dsh plugin --profile <your-profile> add ./dsh-veripipe          # local checkout
-dsh plugin --profile <your-profile> add ./dsh-veripipe-0.1.0.tgz # from `npm pack`
+dsh plugin --profile <your-profile> add ./dsh-veripipe-0.1.1.tgz # from `npm pack`
 ```
 
 All `@deepseek-ai/*` packages are **peer dependencies** supplied by the host dsh installation; the plugin declares them as peers (not regular dependencies) on purpose. Declaring them as dependencies would load a second copy of `@deepseek-ai/dsh-tools` and break every tool call. `zod` is the only direct runtime dependency.
+
+### 0.1.1 (2026-12-27)
+
+The optional dsh peer ranges now admit `0.1.6-alpha.2` and `0.2.1-rc.2`. The projection uses `stateVersion: 2` so dsh replays the event log when it encounters a version 1 checkpoint. A fully completed todo list now yields `inconclusive` if the turn ended for any reason other than `completed`.
 
 ## Receipt fields
 

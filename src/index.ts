@@ -115,7 +115,7 @@ export function apply(ctx: Context): void {
     init: () => initReceiptState(),
     apply: (state, event) => foldEvent(state, event),
     wire: { viewSchema: receiptListSchema, view: state => state.receipts },
-    stateVersion: 1,
+    stateVersion: 2,
   })
   ctx.tools.register(defineTool({
     name: 'veripipe_receipt',
