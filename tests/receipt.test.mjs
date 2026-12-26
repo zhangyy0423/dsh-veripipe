@@ -38,6 +38,34 @@ test('all todos completed -> pass', () => {
   assert.equal(r.endReason, 'completed')
 })
 
+for (const kind of ['blocked', 'aborted', 'error', 'unknown']) {
+  test(`all todos completed but turn ended as ${kind} -> inconclusive`, () => {
+    const state = run([turnStart(1), todoWrite('completed'), turnEnd(1, kind)])
+    assert.equal(state.receipts[0].endReason, kind)
+    assert.equal(state.receipts[0].verdict.planComplete, 'inconclusive')
+  })
+}
+
+test('all todos completed but turn reason missing -> inconclusive', () => {
+  const state = run([turnStart(1), todoWrite('completed'), { type: 'turn/end', data: { turn: 1 } }])
+  assert.equal(state.receipts[0].endReason, 'unknown')
+  assert.equal(state.receipts[0].verdict.planComplete, 'inconclusive')
+})
+
+for (const kind of ['blocked', 'aborted']) {
+  test(`incomplete todos take precedence over end reason ${kind} -> fail`, () => {
+    const state = run([turnStart(1), todoWrite('completed', 'pending'), turnEnd(1, kind)])
+    assert.equal(state.receipts[0].verdict.planComplete, 'fail')
+  })
+}
+
+test('computeVerdict defaults to completed only when the reason is omitted', () => {
+  const todos = { total: 1, completed: 1, inProgress: 0, pending: 0 }
+  assert.equal(computeVerdict(todos), 'pass')
+  assert.equal(computeVerdict(todos, 'completed'), 'pass')
+  assert.equal(computeVerdict(todos, 'blocked'), 'inconclusive')
+})
+
 test('one todo incomplete -> fail', () => {
   const state = run([turnStart(1), todoWrite('completed', 'in_progress', 'pending'), turnEnd(1)])
   const r = state.receipts[0]

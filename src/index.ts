@@ -96,11 +96,13 @@ const TOOL_DESCRIPTION =
   'Read this session\'s turn-completion receipts (read-only; no side effects). '
   + 'Each receipt is minted at a turn\'s end and is never cleared by later turns, '
   + 'so it reports that turn\'s final todo counts, goal identity, end reason, and a '
-  + 'fail-closed completion verdict (`pass` only when a non-empty todo list was all '
-  + 'completed; `fail` when some remained; `inconclusive` when no list was written '
-  + 'or it was unreadable). Returns the most recent receipts, newest last; pass '
-  + '`limit` to read more than the latest one. Returns no receipts before the first '
-  + 'turn ends.'
+  + 'fail-closed completion verdict. `pass` requires a non-empty todo list with every '
+  + 'item `completed` and `endReason === \'completed\'`. Any incomplete item means '
+  + '`fail` regardless of the end reason. The verdict is `inconclusive` for a missing, '
+  + 'empty, or unreadable list, or for a fully completed list with any other end '
+  + 'reason (e.g. `blocked`, `aborted`, `error`, or `unknown`). Returns the most recent '
+  + 'receipts, newest last. Use `limit` to read more than the latest one. Returns '
+  + 'no receipts before the first turn ends.'
 
 /**
  * Register the `veripipeReceipts` projection and the `veripipe_receipt` tool.

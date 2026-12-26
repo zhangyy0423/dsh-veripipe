@@ -42,11 +42,11 @@ Each receipt is a small, JSON-plain record:
 
 ### Verdict semantics (fail-closed)
 
-The verdict is deliberately conservative — uncertainty is never reported as `pass`:
+The verdict uses the last `todo/write` of the turn and the reason recorded at `turn/end`.
 
-- **`pass`** — a non-empty todo list was written this turn **and every item is `completed`**.
-- **`fail`** — a non-empty todo list was written **and at least one item is not `completed`**.
-- **`inconclusive`** — no todo list was written this turn, the list was empty, or the `todo/write` payload was unreadable.
+- **`pass`** — the list is non-empty, every item is `completed`, and `endReason === 'completed'`.
+- **`fail`** — the list is readable and at least one item is incomplete, regardless of `endReason`.
+- **`inconclusive`** — the list is missing, empty, or unreadable, or every item is `completed` but the turn ended for another reason (e.g. `blocked`, `aborted`, `error`, or `unknown`).
 
 ## Tool usage
 

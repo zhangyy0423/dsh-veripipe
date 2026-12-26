@@ -83,14 +83,14 @@ export declare function initReceiptState(): ReceiptState;
  */
 export declare function countTodos(data: unknown): TodoCounts | null;
 /**
- * The fail-closed completion verdict for a turn's todo counts. `pass` demands a
- * non-empty list in which every item is `completed`; a list with incomplete
- * items is `fail`; the absence of a list, an empty list, or an unreadable write
- * is `inconclusive`. Uncertainty is never `pass`.
+ * A missing, empty, or unreadable list is `inconclusive`. Any incomplete item
+ * means `fail` regardless of the end reason. A fully completed list earns
+ * `pass` only when the turn ended as `completed`, otherwise `inconclusive`.
  * @param todos - the turn's todo counts, or `null` when none were written or they were malformed.
+ * @param endReason - the turn's end reason, defaulting to `completed` for single-argument callers.
  * @returns the completion verdict.
  */
-export declare function computeVerdict(todos: TodoCounts | null): Verdict;
+export declare function computeVerdict(todos: TodoCounts | null, endReason?: string): Verdict;
 /**
  * The deterministic fold driving the `veripipeReceipts` projection. One event
  * in, the next state out. The contract that keeps the live drive quiet:
